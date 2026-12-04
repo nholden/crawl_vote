@@ -8,5 +8,9 @@ module Types
     field :token, String, "A friendly code used as a unique identifier", null: false
     field :crawl_spots, CrawlSpotConnectionType, "Crawl spots on this crawl", null: false
 
+    def crawl_spots
+      object.crawl_spots.preload(:spot)
+    end
+
   end
 end
