@@ -64,6 +64,48 @@ RSpec.describe "crawls" do
     expect(votes_data['areAnyByCurrentUser']).to eql true
   end
 
+  scenario "loading spots for crawlSpots in one query" do
+    FactoryBot.create_list(:crawl_spot, 2, crawl: crawl)
+
+    query = <<-'GRAPHQL'
+      query Crawl($token: String!) {
+        crawl(token: $token) {
+          crawlSpots {
+            nodes {
+              spot {
+                name
+              }
+            }
+          }
+        }
+      }
+    GRAPHQL
+
+    sqls = []
+    callback = lambda do |_name, _started, _finished, _id, payload|
+      sqls << payload[:sql]
+    end
+
+    ActiveSupport::Notifications.subscribed(callback, "sql.active_record") do
+      post graphql_path,
+        params: {
+          query: query,
+          variables: {
+            token: crawl.token,
+          },
+        },
+        headers: {
+          'Authorization': "Bearer \"#{user_uuid}\"",
+        }
+    end
+
+    expect(response.status).to eql 200
+    expect(JSON.parse(response.body).dig('data', 'crawl', 'crawlSpots', 'nodes').count).to eql 3
+
+    spot_queries = sqls.select { |sql| sql.match?(/\bFROM ["`]?spots["`]?/i) && !sql.match?(/\bJOIN ["`]?spots["`]?/i) }
+    expect(spot_queries.size).to eql 1
+  end
+
   scenario "successfully fetching crawl data when location data is nil" do
     spot = FactoryBot.create(:spot, address1: nil, city: nil, state: nil)
     crawl_spot.update! spot: spot

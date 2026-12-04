@@ -7,7 +7,7 @@ module Mutations
 
     argument :crawl_spot_id, ID, required: true
 
-    field :errors, [String], null: false
+    field :errors, [String], null: false, hash_key: :errors
 
     def resolve(crawl_spot_id:)
       @vote = Vote.find_by(crawl_spot_id: crawl_spot_id, user_uuid: context[:current_user_uuid])

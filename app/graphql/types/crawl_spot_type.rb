@@ -5,7 +5,7 @@ module Types
 
     field :id, ID, null: false
     field :votes, VoteConnectionType, "Votes for this crawl spot", null: false
-    field :spot, SpotType, "The spot associated with this crawl spot", null: false
+    field :spot, SpotType, "The spot associated with this crawl spot", null: false, dataload: { association: true }
 
   end
 end

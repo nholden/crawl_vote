@@ -7,7 +7,7 @@ module Mutations
 
     argument :crawl_spot_id, ID, required: true
 
-    field :errors, [String], null: false
+    field :errors, [String], null: false, hash_key: :errors
 
     def resolve(crawl_spot_id:)
       @vote = Vote.new(

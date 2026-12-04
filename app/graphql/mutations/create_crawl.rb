@@ -8,8 +8,8 @@ module Mutations
     argument :term, String, required: true
     argument :location, String, required: true
 
-    field :token, String, null: true
-    field :errors, [String], null: false
+    field :token, String, null: true, hash_key: :token
+    field :errors, [String], null: false, hash_key: :errors
 
     def resolve(term:, location:)
       crawl = Crawl.new(
