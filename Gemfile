@@ -20,7 +20,8 @@ gem 'graphql'
 group :development, :test do
   gem 'rspec-rails', '~> 8.0'
   gem 'pry'
-  gem 'capybara'
+  # Switch back to the released gem once a Capybara version includes the Chrome 158 reset! fix
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '0a1a87bbcee0b1380e3aa547cabc062e35946fdb'
   gem 'factory_bot_rails'
   gem 'dotenv-rails'
   gem 'selenium-webdriver'
