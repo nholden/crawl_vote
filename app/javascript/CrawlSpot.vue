@@ -22,7 +22,7 @@
         .text-xl.font-medium
           | {{ votesCount }}
         .text-xs.uppercase.tracking-wide
-          | {{ 'vote' | pluralize(votesCount) }}
+          | {{ pluralize('vote', votesCount) }}
       div(class="w-2/3 md:w-full")
         button.w-full.py-2.px-2.rounded.font-light.bg-green.text-white.cursor-pointer.text-lg(v-if="currentUserVoted" v-on:click.prevent="deleteVote" class="hover:opacity-50")
           | ✔
@@ -93,10 +93,8 @@ export default {
       this.$emit('deleteVote', this.crawlSpot.id)
       this.currentUserVoted = false
       this.votesCount -= 1
-    }
-  },
+    },
 
-  filters: {
     pluralize: function(word, count) {
       if (count == 1) {
         return word

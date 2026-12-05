@@ -1,23 +1,23 @@
 .btn {
-  @apply .py-3 .px-4 .rounded .tracking-wide .uppercase .font-light .bg-blue .text-white
+  @apply py-3 px-4 rounded tracking-wide uppercase font-light bg-blue text-white
 }
 
 .btn--active {
-  @apply .cursor-pointer
+  @apply cursor-pointer
 }
 
 .btn--active:hover {
-  @apply .bg-blue-dark
+  @apply bg-blue-dark
 }
 
 .btn--quiet {
-  @apply .bg-white .text-blue .border .border-blue
+  @apply bg-white text-blue border border-blue
 }
 
 .btn--quiet:hover {
-  @apply .bg-blue-lightest
+  @apply bg-blue-lightest
 }
 
 .btn--disabled {
-  @apply .opacity-50 .cursor-default
+  @apply opacity-50 cursor-default
 }

@@ -899,10 +899,7 @@ module.exports = {
   */
 
   plugins: [
-    require('tailwindcss/plugins/container')({
-      // center: true,
-      // padding: '1rem',
-    }),
+    // container plugin lived in Tailwind 0.5. Unused in this app.
   ],
 
 

@@ -1,11 +1,11 @@
 <template lang="pug">
-  input(type="text" :value="value" v-on:input="updateValue")
+  input(type="text" :value="modelValue" v-on:input="updateValue")
 </template>
 
 <script>
 export default {
   props: {
-    value: {
+    modelValue: {
       required: true
     },
     required: {
@@ -14,17 +14,17 @@ export default {
   },
 
   computed: {
-    valid() { return !this.required || !!this.value },
+    valid() { return !this.required || !!this.modelValue },
   },
 
   mounted: function() { this.updateValidity() },
 
   watch: {
-    value() { this.updateValidity() }
+    modelValue() { this.updateValidity() }
   },
 
   methods: {
-    updateValue(e) { this.$emit('input', e.target.value) },
+    updateValue(e) { this.$emit('update:modelValue', e.target.value) },
     updateValidity() { this.$emit('update-validity', this.valid) }
   }
 }

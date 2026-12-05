@@ -17,7 +17,7 @@
       | Invite friends to vote using code
       .pt-2.text-lg.text-blue.tracking-wide {{ crawl.token }}
     div(class="w-full md:w-1/2")
-      button.btn.btn--active.w-full(type="button" v-clipboard:copy="shareUrl" v-clipboard:success="onShareLinkCopied" v-clipboard:error="onShareLinkCopyFailed" :data-share-url="shareUrl" aria-live="polite")
+      button.btn.btn--active.w-full(type="button" v-on:click="copyShareLink" :data-share-url="shareUrl" aria-live="polite")
         | {{ shareLinkStatus || 'Copy share link' }}
       button.btn.btn--quiet.w-full.mt-2(type="button" command="show-modal" :commandfor="shareQrId")
         | Show QR code
@@ -121,6 +121,24 @@ export default {
       })
     },
 
+    copyShareLink: function() {
+      try {
+        var textarea = document.createElement('textarea')
+        textarea.value = this.shareUrl
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'absolute'
+        textarea.style.left = '-9999px'
+        document.body.appendChild(textarea)
+        textarea.select()
+        var ok = document.execCommand('copy')
+        document.body.removeChild(textarea)
+        if (ok) this.onShareLinkCopied()
+        else this.onShareLinkCopyFailed()
+      } catch (e) {
+        this.onShareLinkCopyFailed()
+      }
+    },
+
     onShareLinkCopied: function() {
       this.showShareLinkStatus('Copied!')
     },
@@ -214,7 +232,7 @@ export default {
     }
   },
 
-  beforeDestroy: function() {
+  beforeUnmount: function() {
     clearTimeout(this.shareLinkStatusTimer)
   },
 

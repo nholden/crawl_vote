@@ -9,7 +9,8 @@
  *
  * @import "tailwindcss/preflight";
  */
-@tailwind preflight;
+/* shortcut: Tailwind 3 preflight is a different reset, keep 0.5 so layout matches, drop if we restyle */
+@import "./preflight-legacy";
 
 /**
  * This injects any component classes registered by plugins.
