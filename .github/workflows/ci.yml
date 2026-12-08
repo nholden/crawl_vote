@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,3 +48,27 @@ jobs:
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: bundle exec rspec
+
+  main:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+
+    steps:
+    - uses: planetscale/auth-action@v1
+      id: auth
+      with:
+        organization: "${{ vars.PLANETSCALE_ORGANIZATION }}"
+        oidc-trust: ${{ vars.PLANETSCALE_OIDC_TRUST_ID }}
+
+    - name: Read organization
+      env:
+        ORGANIZATION: ${{ vars.PLANETSCALE_ORGANIZATION }}
+        SERVICE_TOKEN_ID: ${{ steps.auth.outputs.service-token-id }}
+        SERVICE_TOKEN: ${{ steps.auth.outputs.service-token }}
+      run: |
+        curl --fail-with-body --silent --show-error \
+          --header "Authorization: $SERVICE_TOKEN_ID:$SERVICE_TOKEN" \
+          --header "Accept: application/json" \
+          "https://api.planetscale.com/v1/organizations/$ORGANIZATION" \
+          | jq '{name, created_at}'
